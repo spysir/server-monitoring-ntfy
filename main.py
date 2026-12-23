@@ -34,6 +34,7 @@ DEFAULT_CONFIG = {
         "token": None,
         "priority": "3",
         "tags": "bar_chart"
+        "icon": None,
     },
     "limits": {
         "temp": {"warning": 75, "critical": 85},
@@ -164,6 +165,10 @@ async def send_ntfy(title: str, message: str, priority: str = None, tags: str = 
         "Tags": tags
     }
 
+    icon = config["ntfy"].get("icon")
+    if icon:
+        headers["Icon"] = icon
+    
     if config["ntfy"]["token"]:
         headers["Authorization"] = f"Bearer {config['ntfy']['token']}"
     
