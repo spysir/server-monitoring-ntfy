@@ -33,8 +33,8 @@ DEFAULT_CONFIG = {
         "url": "",
         "token": None,
         "priority": "3",
-        "tags": "bar_chart"
-        "icon": None,
+        "tags": "bar_chart",
+        "icon": None
     },
     "limits": {
         "temp": {"warning": 75, "critical": 85},
